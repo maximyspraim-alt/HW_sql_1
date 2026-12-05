@@ -29,4 +29,16 @@ public class DbHelper {
             throw new RuntimeException("Не удалось получить код подтверждения из БД", e);
         }
     }
+
+    public static void cleanDatabase() {
+        try (Connection conn = getConnection()) {
+            QueryRunner runner = new QueryRunner();
+            runner.update(conn, "DELETE FROM auth_codes");
+            runner.update(conn, "DELETE FROM card_transactions");
+            runner.update(conn, "DELETE FROM cards");
+            runner.update(conn, "DELETE FROM users");
+        } catch (SQLException e) {
+            throw new RuntimeException("Не удалось очистить БД", e);
+        }
+    }
 }

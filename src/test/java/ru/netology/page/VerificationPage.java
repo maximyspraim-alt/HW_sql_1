@@ -11,16 +11,15 @@ public class VerificationPage {
 
     private final SelenideElement codeInput = $("[data-test-id='code'] input");
     private final SelenideElement verifyButton = $("[data-test-id='action-verify']");
-    private final SelenideElement dashboardHeading = $("h2.heading");
 
-    public void verify(String code) {
-        codeInput.shouldBe(Condition.visible, Duration.ofSeconds(10)).setValue(code);
-        verifyButton.click();
+    public VerificationPage waitForVisible() {
+        codeInput.shouldBe(Condition.visible, Duration.ofSeconds(10));
+        return this;
     }
 
-    public void waitForDashboard() {
-        dashboardHeading
-                .shouldBe(Condition.visible, Duration.ofSeconds(15))
-                .shouldHave(Condition.text("Личный кабинет"), Duration.ofSeconds(15));
+    public DashboardPage verify(String code) {
+        codeInput.setValue(code);
+        verifyButton.click();
+        return new DashboardPage();
     }
 }
