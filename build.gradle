@@ -6,7 +6,7 @@ group = 'ru.netology'
 version = '1.0-SNAPSHOT'
 
 java {
-    sourceCompatibility = 17
+    sourceCompatibility = 11
 }
 
 compileJava.options.encoding = "UTF-8"
@@ -18,7 +18,7 @@ repositories {
 
 dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
-    testImplementation 'com.codeborne:selenide:7.2.1'
+    testImplementation 'com.codeborne:selenide:6.19.1'
     testImplementation 'commons-dbutils:commons-dbutils:1.8.1'
     testImplementation 'com.mysql:mysql-connector-j:8.4.0'
 }
